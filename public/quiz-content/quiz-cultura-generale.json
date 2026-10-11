@@ -1,0 +1,102 @@
+[
+  {
+    "text": "Qual è il pianeta più vicino al Sole?",
+    "options": ["Venere", "Mercurio", "Terra", "Marte"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "In che anno si sono svolti i Giochi Olimpici di Tokyo posticipati per la pandemia?",
+    "options": ["2019", "2020", "2021", "2022"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Chi è l’autore della canzone 'Viva la Vida'?",
+    "options": ["Coldplay", "U2", "Imagine Dragons", "Maroon 5"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Qual è la capitale del Canada?",
+    "options": ["Toronto", "Montreal", "Ottawa", "Vancouver"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Chi è il calciatore con più Palloni d’Oro vinti?",
+    "options": ["Cristiano Ronaldo", "Lionel Messi", "Michel Platini", "Diego Maradona"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Qual è il fiume più lungo del mondo?",
+    "options": ["Nilo", "Amazzoni", "Mississippi", "Yangtze"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Chi ha dipinto 'La Notte Stellata'?",
+    "options": ["Picasso", "Van Gogh", "Monet", "Dalí"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Quale paese ospiterà i Giochi Olimpici del 2028?",
+    "options": ["Parigi", "Los Angeles", "Sydney", "Roma"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Chi è l’autore del romanzo 'Harry Potter'?",
+    "options": ["J.R.R. Tolkien", "J.K. Rowling", "Stephen King", "Suzanne Collins"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Quante corde ha una chitarra classica?",
+    "options": ["4", "5", "6", "7"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "In che anno l’uomo è sbarcato per la prima volta sulla Luna?",
+    "options": ["1967", "1969", "1971", "1975"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Chi ha vinto i Mondiali di calcio maschili del 2022?",
+    "options": ["Francia", "Germania", "Argentina", "Brasile"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Quale elemento chimico ha come simbolo 'O'?",
+    "options": ["Oro", "Osmio", "Ossigeno", "Ozono"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Qual è il nome del celebre festival musicale che si svolge a Sanremo?",
+    "options": ["Festival d’Italia", "Festival della Canzone Italiana", "Festival Europeo", "Cantaitalia"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Chi è il fondatore di Microsoft?",
+    "options": ["Steve Jobs", "Elon Musk", "Bill Gates", "Mark Zuckerberg"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Qual è lo sport praticato da Novak Djokovic?",
+    "options": ["Tennis", "Basket", "Calcio", "Golf"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Quale tra questi è un’isola italiana?",
+    "options": ["Capri", "Nizza", "Zagabria", "Marsiglia"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Chi canta la hit 'Blinding Lights'?",
+    "options": ["The Weeknd", "Drake", "Post Malone", "Harry Styles"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "In quale città si trova il Colosseo?",
+    "options": ["Roma", "Napoli", "Milano", "Firenze"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Quale squadra di calcio italiana è soprannominata 'La Vecchia Signora'?",
+    "options": ["Milan", "Roma", "Inter", "Juventus"],
+    "correctAnswerIndex": 3
+  }
+]

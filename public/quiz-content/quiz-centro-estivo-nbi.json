@@ -1,0 +1,252 @@
+[
+  {
+    "text": "Qual è il pianeta su cui viviamo?",
+    "options": [
+      "Marte",
+      "Venere",
+      "Terra",
+      "Giove"
+    ],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Quante zampe ha un cane?",
+    "options": [
+      "2",
+      "4",
+      "6",
+      "8"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Di che colore sono le foglie degli alberi in estate?",
+    "options": [
+      "Verdi",
+      "Blu",
+      "Viola",
+      "Nere"
+    ],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Quanti giorni ci sono in una settimana?",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Quale animale è conosciuto come il re della giungla?",
+    "options": [
+      "Leone",
+      "Elefante",
+      "Giraffa",
+      "Scimmia"
+    ],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Quanto fa 5 + 3?",
+    "options": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Quale stagione viene dopo l'estate?",
+    "options": [
+      "Primavera",
+      "Autunno",
+      "Inverno",
+      "Estate"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Quale animale produce il latte che beviamo più spesso?",
+    "options": [
+      "Cavallo",
+      "Mucca",
+      "Pecora",
+      "Coniglio"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Quante lettere ha l'alfabeto italiano?",
+    "options": [
+      "21",
+      "26",
+      "30",
+      "18"
+    ],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Quale strumento si usa per scrivere con l'inchiostro?",
+    "options": [
+      "Pennarello",
+      "Penna",
+      "Righello",
+      "Forbici"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Qual è il contrario di 'alto'?",
+    "options": [
+      "Lungo",
+      "Grande",
+      "Basso",
+      "Largo"
+    ],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Quanti mesi ci sono in un anno?",
+    "options": [
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Quale animale vive nell'acqua?",
+    "options": [
+      "Pesce",
+      "Gatto",
+      "Cane",
+      "Gallina"
+    ],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Quanto fa 10 - 4?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Quale colore si ottiene mescolando blu e giallo?",
+    "options": [
+      "Rosso",
+      "Verde",
+      "Arancione",
+      "Rosa"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Chi scrive i libri che leggiamo?",
+    "options": [
+      "Il pittore",
+      "Lo scrittore",
+      "Il musicista",
+      "L'attore"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Quale animale vola?",
+    "options": [
+      "Elefante",
+      "Passero",
+      "Tartaruga",
+      "Topo"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Qual è il primo mese dell'anno?",
+    "options": [
+      "Febbraio",
+      "Gennaio",
+      "Marzo",
+      "Dicembre"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Quante ore ci sono in un giorno?",
+    "options": [
+      "12",
+      "18",
+      "24",
+      "36"
+    ],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Quale supereroe vola spesso con un mantello rosso?",
+    "options": [
+      "Spider-Man",
+      "Batman",
+      "Superman",
+      "Iron Man"
+    ],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Quanto fa 4 × 2?",
+    "options": [
+      "6",
+      "8",
+      "10",
+      "12"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Quale pianeta è chiamato il Pianeta Rosso?",
+    "options": [
+      "Terra",
+      "Marte",
+      "Venere",
+      "Saturno"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Quale animale è il più alto del mondo?",
+    "options": [
+      "Elefante",
+      "Giraffa",
+      "Leone",
+      "Cammello"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "In quale stagione cade il Natale?",
+    "options": [
+      "Estate",
+      "Primavera",
+      "Autunno",
+      "Inverno"
+    ],
+    "correctAnswerIndex": 3
+  },
+  {
+    "text": "Quale sport si gioca con un pallone arancione e un canestro?",
+    "options": [
+      "Calcio",
+      "Pallavolo",
+      "Basket",
+      "Tennis"
+    ],
+    "correctAnswerIndex": 2
+  }
+]

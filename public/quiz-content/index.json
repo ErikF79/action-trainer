@@ -1,0 +1,80 @@
+﻿[
+    {
+        "title":  "Quiz Baskin - Regole",
+        "id":  "quiz-baskin-1",
+        "type":  "quiz",
+        "file":  "quiz-baskin-1.json"
+    },
+    {
+        "title":  "Basket Attuali 2025",
+        "id":  "basket-attuali-2025",
+        "type":  "quiz",
+        "file":  "basket-attuali-2025.json"
+    },
+    {
+        "title":  "Domande Generiche Basket",
+        "id":  "basket-generiche",
+        "type":  "quiz",
+        "file":  "basket-generiche.json"
+    },
+    {
+        "title":  "Quiz Centro Estivo NBI",
+        "id":  "quiz-centro-estivo-nbi",
+        "type":  "quiz",
+        "file":  "quiz-centro-estivo-nbi.json"
+    },
+    {
+        "title":  "Cultura Generale",
+        "id":  "quiz-cultura-generale",
+        "type":  "quiz",
+        "file":  "quiz-cultura-generale.json"
+    },
+    {
+        "title":  "Cartoon Centro Estivo",
+        "id":  "cartoon-centro-estivo",
+        "type":  "quiz",
+        "file":  "cartoon-centro-estivo.json"
+    },
+    {
+        "title":  "Musica Italiana",
+        "id":  "musica-italiana",
+        "type":  "quiz",
+        "file":  "musica-italiana.json"
+    },
+    {
+        "title":  "Personaggi TV",
+        "id":  "personaggi-tv",
+        "type":  "quiz",
+        "file":  "personaggi-tv.json"
+    },
+    {
+        "title":  "Serie TV",
+        "id":  "serie-tv",
+        "type":  "quiz",
+        "file":  "serie-tv.json"
+    },
+    {
+        "title":  "Caccia: I Ruoli Misteriosi",
+        "id":  "caccia-ruoli-misteriosi",
+        "type":  "riddle",
+        "file":  "caccia-tesoro-ruoli-misteriosi.json"
+    },
+    {
+        "title":  "Caccia: La Squadra Perduta",
+        "id":  "caccia-squadra-perduta",
+        "type":  "riddle",
+        "file":  "caccia-tesoro-squadra-perduta.json"
+    },
+    {
+        "title":  "Caccia: Missione Sportiva",
+        "id":  "caccia-missione-sportiva",
+        "type":  "riddle",
+        "file":  "caccia-tesoro-missione-sportiva.json"
+    },
+    {
+        "title":  "Caccia: Pallone Inclusivo",
+        "id":  "caccia-pallone-inclusivo",
+        "type":  "riddle",
+        "file":  "caccia-tesoro-pallone-inclusivo.json"
+    }
+]

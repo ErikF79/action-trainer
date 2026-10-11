@@ -1,0 +1,102 @@
+[
+  {
+    "text": "Chi è la storica conduttrice di 'C'è posta per te'?",
+    "options": ["Mara Venier", "Barbara D’Urso", "Maria De Filippi", "Simona Ventura"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Chi conduce dal 2003 il programma 'Che tempo che fa'?",
+    "options": ["Fabio Fazio", "Amadeus", "Carlo Conti", "Gerry Scotti"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Quale personaggio televisivo è noto per il motto 'E adesso pubblicità!'?",
+    "options": ["Mike Bongiorno", "Corrado", "Pippo Baudo", "Raffaella Carrà"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Chi è il comico pugliese protagonista dello show 'Checco Zalone Show'?",
+    "options": ["Checco Zalone", "Gianni Morandi", "Fiorello", "Luciano Ligabue"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Chi è la 'Signora della Domenica' della televisione italiana?",
+    "options": ["Mara Venier", "Antonella Clerici", "Paola Perego", "Simona Ventura"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Chi conduce da anni 'L’Eredità' su Rai 1?",
+    "options": ["Carlo Conti", "Flavio Insinna", "Gerry Scotti", "Amadeus"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Chi è il presentatore del quiz 'Caduta Libera' su Canale 5?",
+    "options": ["Amadeus", "Gerry Scotti", "Paolo Bonolis", "Carlo Conti"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Chi è la storica conduttrice de 'La prova del cuoco'?",
+    "options": ["Antonella Clerici", "Benedetta Parodi", "Mara Venier", "Elisa Isoardi"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Chi ha condotto cinque edizioni consecutive del Festival di Sanremo dal 2020 al 2024?",
+    "options": ["Carlo Conti", "Amadeus", "Fiorello", "Paolo Bonolis"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Chi è noto per i programmi 'Avanti un altro!' e 'Ciao Darwin'?",
+    "options": ["Carlo Conti", "Paolo Bonolis", "Gerry Scotti", "Amadeus"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Chi è l’imitatore e showman che ha portato in TV il personaggio di 'Forest'?",
+    "options": ["Piero Chiambretti", "Gabriele Cirilli", "Nino Frassica", "Max Tortora"],
+    "correctAnswerIndex": 3
+  },
+  {
+    "text": "Chi è la giornalista conduttrice di 'Porta a Porta'?",
+    "options": ["Lucia Annunziata", "Bruno Vespa", "Francesca Fagnani", "Lilli Gruber"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Chi è la conduttrice del programma 'Belve'?",
+    "options": ["Francesca Fagnani", "Milly Carlucci", "Ilary Blasi", "Barbara D’Urso"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Chi è la conduttrice storica di 'Ballando con le Stelle'?",
+    "options": ["Antonella Clerici", "Milly Carlucci", "Simona Ventura", "Mara Venier"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Chi è il conduttore del game show 'Affari Tuoi'?",
+    "options": ["Carlo Conti", "Amadeus", "Flavio Insinna", "Gerry Scotti"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Chi è stato per anni il 're dei quiz' italiani e conduttore di 'Chi vuol essere milionario?'",
+    "options": ["Mike Bongiorno", "Gerry Scotti", "Paolo Bonolis", "Carlo Conti"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Chi è il conduttore e cantante che affianca Amadeus in molti show?",
+    "options": ["Fiorello", "Gianni Morandi", "Massimo Ranieri", "Piero Chiambretti"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Chi è la showgirl e conduttrice famosa per il programma 'Le Iene'?",
+    "options": ["Belen Rodriguez", "Ilary Blasi", "Michelle Hunziker", "Melissa Satta"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Chi è il giornalista e conduttore del talk 'Otto e mezzo' su La7?",
+    "options": ["Giovanni Floris", "Enrico Mentana", "Lilli Gruber", "Corrado Formigli"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Chi è l’attore comico noto per 'Don Matteo' e 'I Soliti Ignoti'?",
+    "options": ["Raoul Bova", "Nino Frassica", "Flavio Insinna", "Enrico Brignano"],
+    "correctAnswerIndex": 2
+  }
+]

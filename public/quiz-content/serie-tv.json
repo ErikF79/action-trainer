@@ -1,0 +1,102 @@
+[
+  {
+    "text": "Qual è la città principale in cui è ambientata la serie 'Stranger Things'?",
+    "options": ["Hawkins", "Springfield", "Riverdale", "Twin Peaks"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Chi interpreta il personaggio di Geralt di Rivia nella serie 'The Witcher' (prime stagioni)?",
+    "options": ["Chris Hemsworth", "Henry Cavill", "Jason Momoa", "Tom Hardy"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "In quale serie TV troviamo la famiglia Stark?",
+    "options": ["Vikings", "The Witcher", "Game of Thrones", "The Last Kingdom"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Quale serie italiana è ambientata in un liceo di Roma e tratta temi adolescenziali?",
+    "options": ["Baby", "Suburra", "Mare Fuori", "SKAM Italia"],
+    "correctAnswerIndex": 3
+  },
+  {
+    "text": "Chi è il protagonista della serie 'Breaking Bad'?",
+    "options": ["Saul Goodman", "Jesse Pinkman", "Walter White", "Hank Schrader"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "In quale città si svolge gran parte della serie 'La Casa di Carta'?",
+    "options": ["Madrid", "Barcellona", "Lisbona", "Siviglia"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Qual è il nome della scuola di magia in 'Harry Potter'?",
+    "options": ["Hogwarts", "Camelot", "Nevermore", "Mystic Falls"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Quale attrice interpreta Mercoledì Addams nella serie Netflix 'Mercoledì'?",
+    "options": ["Jenna Ortega", "Millie Bobby Brown", "Emma Myers", "Sabrina Carpenter"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Quale serie racconta la storia della regina Elisabetta II d’Inghilterra?",
+    "options": ["The Crown", "Victoria", "The Royals", "Elizabeth"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Chi interpreta Don Massimo nella serie italiana 'Don Matteo' dopo l’uscita di Terence Hill?",
+    "options": ["Raoul Bova", "Luca Argentero", "Alessandro Gassmann", "Marco Giallini"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Quale serie è ambientata nel mondo post-apocalittico infestato da zombie?",
+    "options": ["The Walking Dead", "The Last of Us", "Resident Evil", "Tutti e tre"],
+    "correctAnswerIndex": 3
+  },
+  {
+    "text": "Chi interpreta il personaggio di Loki nella serie Marvel omonima?",
+    "options": ["Tom Hiddleston", "Chris Evans", "Robert Downey Jr.", "Sebastian Stan"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "In quale piattaforma è andata in onda per la prima volta la serie 'Mare Fuori'?",
+    "options": ["Netflix", "Prime Video", "RaiPlay", "Disney+"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Quale serie fantasy è basata sui romanzi di J.R.R. Tolkien?",
+    "options": ["Game of Thrones", "The Rings of Power", "The Witcher", "Shadow and Bone"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Chi è il protagonista della serie 'Luca Argentero' in 'DOC – Nelle tue mani'?",
+    "options": ["Andrea Fanti", "Marco Rossi", "Lorenzo Ferri", "Giulio Conti"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "In quale serie italiana un gruppo di detenuti sogna di diventare musicisti?",
+    "options": ["Zero", "Summertime", "Mare Fuori", "Blanca"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Quale serie coreana ha reso famosi i giochi mortali con tute verdi e maschere geometriche?",
+    "options": ["Alice in Borderland", "Sweet Home", "Squid Game", "All of Us Are Dead"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Chi interpreta il personaggio di Eleven in 'Stranger Things'?",
+    "options": ["Millie Bobby Brown", "Sadie Sink", "Natalia Dyer", "Maya Hawke"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Quale serie italiana è ambientata a Napoli e tratta la criminalità organizzata?",
+    "options": ["Romanzo Criminale", "Suburra", "Gomorra", "Blanca"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Qual è la professione del protagonista della serie 'Blanca'?",
+    "options": ["Poliziotta non vedente", "Avvocata", "Giornalista", "Investigatrice privata"],
+    "correctAnswerIndex": 0
+  }
+]

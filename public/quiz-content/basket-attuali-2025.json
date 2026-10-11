@@ -1,0 +1,98 @@
+[
+  {
+    "text": "Chi è stato il capitano della Nazionale italiana ai Mondiali FIBA 2023?",
+    "options": [
+      "Marco Belinelli",
+      "Luigi Datome",
+      "Nicolò Melli",
+      "Danilo Gallinari"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Quale giocatore italiano ha vinto un anello NBA con i San Antonio Spurs nel 2014?",
+    "options": [
+      "Danilo Gallinari",
+      "Luigi Datome",
+      "Marco Belinelli"
+    ],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Chi è stato l’MVP delle Finals NBA 2023?",
+    "options": [
+      "Steph Curry",
+      "Nikola Jokić",
+      "Jimmy Butler",
+      "Giannis Antetokounmpo"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Quale giocatore è soprannominato “The Greek Freak”?",
+    "options": [
+      "Luka Dončić",
+      "Giannis Antetokounmpo",
+      "Rudy Gobert"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "La Nazionale Italiana maschile si è qualificata per le Olimpiadi di Tokyo 2020 battendo quale squadra?",
+    "options": [
+      "Serbia",
+      "Grecia",
+      "Croazia",
+      "Spagna"
+    ],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Chi è il più giovane giocatore ad aver mai segnato 50 punti in una partita NBA?",
+    "options": [
+      "Jayson Tatum",
+      "LeBron James",
+      "Devin Booker",
+      "Luka Dončić"
+    ],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "In quale squadra NBA gioca attualmente Paolo Banchero (2024/2025)?",
+    "options": [
+      "Orlando Magic",
+      "Houston Rockets",
+      "Miami Heat",
+      "Dallas Mavericks"
+    ],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Quale allenatore guida la Nazionale Italiana maschile dal 2022?",
+    "options": [
+      "Ettore Messina",
+      "Gianmarco Pozzecco",
+      "Sergio Scariolo"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Chi è il miglior realizzatore all-time della storia NBA (fino al 2023)?",
+    "options": [
+      "Kareem Abdul-Jabbar",
+      "Kobe Bryant",
+      "LeBron James"
+    ],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Nel 2023 la Virtus Bologna ha vinto la Supercoppa Italiana contro quale squadra?",
+    "options": [
+      "Olimpia Milano",
+      "Reyer Venezia",
+      "Dinamo Sassari",
+      "Derthona Tortona"
+    ],
+    "correctAnswerIndex": 0
+  }
+]

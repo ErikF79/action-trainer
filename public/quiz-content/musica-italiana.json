@@ -1,0 +1,102 @@
+[
+  {
+    "text": "Chi ha cantato la canzone 'Volare (Nel blu dipinto di blu)'?",
+    "options": ["Adriano Celentano", "Domenico Modugno", "Lucio Battisti", "Claudio Villa"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Quale cantante italiana ha vinto il Festival di Sanremo 2024 con 'La noia'?",
+    "options": ["Giorgia", "Annalisa", "Angelina Mango", "Emma"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Chi è l'autore della canzone 'Azzurro'?",
+    "options": ["Paolo Conte", "Adriano Celentano", "Lucio Dalla", "Francesco Guccini"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Quale gruppo ha reso famosa la canzone 'L’anno che verrà'?",
+    "options": ["Nomadi", "Pooh", "Nessuno, è un brano di Lucio Dalla", "Stadio"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Chi ha cantato 'Laura non c'è'?",
+    "options": ["Eros Ramazzotti", "Nek", "Tiziano Ferro", "Max Pezzali"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Qual è il vero nome di Jovanotti?",
+    "options": ["Lorenzo Cherubini", "Gianluca Cherubini", "Marco Jova", "Lorenzo Jova"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Chi ha portato al successo 'Perdere l’amore'?",
+    "options": ["Massimo Ranieri", "Gigi D’Alessio", "Albano", "Renato Zero"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Quale band italiana ha vinto l’Eurovision Song Contest 2021?",
+    "options": ["Subsonica", "Maneskin", "The Kolors", "Negramaro"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Quale cantante è famoso per la canzone 'Ti scatterò una foto'?",
+    "options": ["Cesare Cremonini", "Tiziano Ferro", "Francesco Renga", "Eros Ramazzotti"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Chi ha scritto e interpretato 'Caruso'?",
+    "options": ["Andrea Bocelli", "Lucio Dalla", "Pino Daniele", "Franco Battiato"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Qual è la band di 'Come mai'?",
+    "options": ["883", "Pooh", "Negramaro", "Zero Assoluto"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Chi ha interpretato la canzone 'Meraviglioso' in una celebre cover del 2008?",
+    "options": ["Negramaro", "Subsonica", "Tiromancino", "Afterhours"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Chi è l’autore di 'Questo piccolo grande amore'?",
+    "options": ["Claudio Baglioni", "Lucio Battisti", "Francesco De Gregori", "Antonello Venditti"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Chi ha scritto 'Il cielo in una stanza'?",
+    "options": ["Gino Paoli", "Luigi Tenco", "Lucio Battisti", "Mina"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Quale cantante ha pubblicato l’album 'Eros' nel 1997?",
+    "options": ["Eros Ramazzotti", "Tiziano Ferro", "Nek", "Laura Pausini"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Chi ha vinto Sanremo 1995 con 'Come saprei'?",
+    "options": ["Anna Oxa", "Giorgia", "Laura Pausini", "Elisa"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Chi ha scritto 'La cura'?",
+    "options": ["Lucio Dalla", "Franco Battiato", "Pino Daniele", "Mango"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Quale cantante napoletano è famoso per 'Napule è'?",
+    "options": ["Pino Daniele", "Gigi Finizio", "Nino D’Angelo", "Enzo Gragnaniello"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Chi ha portato al successo 'Gli uomini non cambiano'?",
+    "options": ["Anna Tatangelo", "Mietta", "Mina", "Mia Martini"],
+    "correctAnswerIndex": 3
+  },
+  {
+    "text": "Chi canta 'Due vite', vincitrice di Sanremo 2023?",
+    "options": ["Marco Mengoni", "Ultimo", "Irama", "Mahmood"],
+    "correctAnswerIndex": 0
+  }
+]

@@ -1,0 +1,202 @@
+[
+  {
+    "text": "Quanti giocatori di ruolo 5 devono essere presenti in campo?",
+    "options": [
+      "Almeno 1",
+      "Almeno 2",
+      "Esattamente 3",
+      "Nessuno"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Qual è il limite massimo della somma dei ruoli in campo?",
+    "options": [
+      "20",
+      "21",
+      "23",
+      "25"
+    ],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Cosa succede se la somma dei ruoli supera il limite?",
+    "options": [
+      "Sconfitta automatica",
+      "2 tiri liberi + possesso alla squadra svantaggiata",
+      "Espulsione del giocatore con ruolo più alto",
+      "Timeout obbligatorio"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Se ci sono 3 giocatori di ruolo 5, quale altra condizione deve essere rispettata?",
+    "options": [
+      "Devono esserci 2 pivot",
+      "Deve esserci almeno un pivot in campo",
+      "Devono essere tutti dello stesso sesso",
+      "Devono essere tutti di ruolo 5S"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Quanti giocatori di ruolo 5 dello stesso sesso possono essere a referto?",
+    "options": [
+      "Max 3",
+      "Max 4",
+      "Max 5",
+      "Nessun limite"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Cosa comporta il mancato impiego di tutti i giocatori nei primi due quarti e nei secondi due quarti?",
+    "options": [
+      "Penalità di 10 punti",
+      "Timeout forzato",
+      "Sconfitta 40-0",
+      "Espulsione del coach"
+    ],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Quando è consentito effettuare cambi?",
+    "options": [
+      "Solo a fine tempo",
+      "Se la somma dei ruoli non supera 23",
+      "Dopo ogni fallo",
+      "Solo dopo un timeout"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Il tempo viene fermato durante i cambi?",
+    "options": [
+      "No",
+      "Solo nel 4° tempo",
+      "Sì",
+      "Solo se richiesto dall’arbitro"
+    ],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Chi partecipa alla contesa iniziale di ogni tempo?",
+    "options": [
+      "Ruoli 1",
+      "Ruoli 3",
+      "Ruoli 5",
+      "Ruoli 2"
+    ],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Quali ruoli possono partire in palleggio nella rimessa?",
+    "options": [
+      "Ruoli 1 e 2",
+      "Ruoli 4 e 5",
+      "Ruoli 3 e 4",
+      "Solo il pivot"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Entro quanti secondi deve essere consegnata la palla dopo la rimessa in palleggio?",
+    "options": [
+      "5",
+      "10",
+      "15",
+      "20"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Chi può entrare nell’area piccola laterale?",
+    "options": [
+      "Tutti i ruoli",
+      "Solo ruoli 1 e 2",
+      "Solo ruoli 5",
+      "Nessuno"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Cosa succede se un difensore entra nell’area anche solo con un piede?",
+    "options": [
+      "Timeout",
+      "Fallo tecnico",
+      "Infrazione di invasione, palla al pivot",
+      "Nessuna conseguenza"
+    ],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Qual è il tempo massimo per concludere un’azione nel 4° tempo?",
+    "options": [
+      "24 secondi",
+      "30 secondi",
+      "35 secondi",
+      "Illimitato"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Quanti falli può commettere al massimo un giocatore?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Cosa succede se un ruolo 5 femmina viene contrastata da un ruolo 5 maschio durante il tiro?",
+    "options": [
+      "Nessuna infrazione",
+      "2 tiri liberi + possesso",
+      "Rimessa laterale",
+      "Timeout"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Gli aiuti difensivi sono consentiti tra:",
+    "options": [
+      "Ruoli diversi",
+      "Giocatori dello stesso ruolo",
+      "Solo tra pivot",
+      "Solo tra ruoli 5"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Marcare un ruolo inferiore comporta:",
+    "options": [
+      "Timeout",
+      "Espulsione",
+      "Fallo segnalato con 'L'",
+      "Nessuna penalità"
+    ],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Quanti tiri può effettuare un ruolo 5 per tempo?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "Illimitati"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Cosa succede se viene effettuato un 4° canestro nello stesso tempo?",
+    "options": [
+      "Viene conteggiato",
+      "Viene annullato, gioco riprende con rimessa laterale",
+      "Timeout automatico",
+      "Penalità di 5 punti"
+    ],
+    "correctAnswerIndex": 1
+  }
+]

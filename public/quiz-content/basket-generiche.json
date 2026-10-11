@@ -1,0 +1,89 @@
+[
+  {
+    "text": "Chi ha inventato il gioco del basket e in che anno?",
+    "options": [
+      "Michael Jordan – 1990",
+      "James Naismith – 1891",
+      "Larry Bird – 1979",
+      "LeBron James – 2003"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Quanti giocatori formano una squadra sul campo in una partita ufficiale?",
+    "options": [
+      "4",
+      "5",
+      "6"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Quanto vale un canestro segnato da fuori la linea dei 3 punti?",
+    "options": [
+      "2 punti",
+      "3 punti",
+      "4 punti"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Qual è l’altezza standard del canestro in una partita ufficiale?",
+    "options": [
+      "2,80 metri",
+      "3,05 metri",
+      "3,50 metri",
+      "3 metri esatti"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Cosa vieta la regola dei tre secondi (3 second rule)?",
+    "options": [
+      "Fermarsi senza dribblare più di 3 secondi",
+      "Rimanere nell’area pitturata offensiva per più di 3 secondi",
+      "Superare la metà campo dopo più di 3 secondi"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Quanti passi può fare un giocatore con la palla in mano senza palleggiare?",
+    "options": [
+      "1 passo",
+      "2 passi",
+      "3 passi",
+      "Nessuno"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Chi è conosciuto con il soprannome “His Airness”?",
+    "options": [
+      "Kobe Bryant",
+      "Michael Jordan",
+      "LeBron James",
+      "Magic Johnson"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Quale squadra NBA ha vinto più campionati fino al 2023?",
+    "options": [
+      "Los Angeles Lakers",
+      "Boston Celtics",
+      "Chicago Bulls",
+      "Golden State Warriors"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Chi detiene il record di punti segnati in una singola partita NBA?",
+    "options": [
+      "Wilt Chamberlain",
+      "Kareem Abdul-Jabbar",
+      "Kobe Bryant",
+      "Steph Curry"
+    ],
+    "correctAnswerIndex": 0
+  }
+]

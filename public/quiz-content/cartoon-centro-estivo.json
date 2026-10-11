@@ -1,0 +1,202 @@
+[
+  {
+    "text": "Come si chiama la squadra di cuccioli che aiuta la città di Adventure Bay?",
+    "options": [
+      "Super Cuccioli",
+      "Paw Patrol",
+      "Baby Heroes",
+      "I Cuccioli Magici"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Come si chiama il bambino che guida la Paw Patrol?",
+    "options": [
+      "Ryder",
+      "Leo",
+      "Tommy",
+      "Alex"
+    ],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Di che colore è Bluey?",
+    "options": [
+      "Rosso",
+      "Giallo",
+      "Blu",
+      "Verde"
+    ],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Chi è la sorellina di Bluey?",
+    "options": [
+      "Bingo",
+      "Lila",
+      "Mia",
+      "Coco"
+    ],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Come si chiama il maialino protagonista del famoso cartone?",
+    "options": [
+      "Peppa Pig",
+      "Masha",
+      "Bluey",
+      "Bing"
+    ],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Chi è il migliore amico di Bing?",
+    "options": [
+      "Sula",
+      "Pando",
+      "Coco",
+      "Tutti e tre"
+    ],
+    "correctAnswerIndex": 3
+  },
+  {
+    "text": "Come si chiama l'orsetto che vive tante avventure con Masha?",
+    "options": [
+      "Bruno",
+      "Orso",
+      "Baloo",
+      "Teddy"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Quale personaggio vive in una casa fatta di funghi blu?",
+    "options": [
+      "I Puffi",
+      "I Minions",
+      "I Trolls",
+      "I Gormiti"
+    ],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Come si chiama la principessa di Frozen con i poteri del ghiaccio?",
+    "options": [
+      "Anna",
+      "Elsa",
+      "Rapunzel",
+      "Vaiana"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Chi è la sorella di Elsa?",
+    "options": [
+      "Vaiana",
+      "Anna",
+      "Belle",
+      "Ariel"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Come si chiama la ragazza che attraversa il mare insieme a Maui?",
+    "options": [
+      "Elsa",
+      "Vaiana",
+      "Mulan",
+      "Merida"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Che animale è Stitch?",
+    "options": [
+      "Un cane",
+      "Un alieno",
+      "Un gatto",
+      "Un coniglio"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Come si chiama il simpatico pupazzo di neve di Frozen?",
+    "options": [
+      "Olaf",
+      "Sven",
+      "Kristoff",
+      "Marshmallow"
+    ],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Quale personaggio vive in un ananas in fondo al mare?",
+    "options": [
+      "Patrick",
+      "SpongeBob",
+      "Plankton",
+      "Squiddi"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Come si chiama la stella marina migliore amica di SpongeBob?",
+    "options": [
+      "Patrick",
+      "Gary",
+      "Squiddi",
+      "Mr. Krab"
+    ],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Come si chiama il gatto blu protagonista di una famosa serie animata?",
+    "options": [
+      "Tom",
+      "Gumball",
+      "Doraemon",
+      "Garfield"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Come si chiama il fratellino di Gumball?",
+    "options": [
+      "Darwin",
+      "Richard",
+      "Alan",
+      "Banana Joe"
+    ],
+    "correctAnswerIndex": 0
+  },
+  {
+    "text": "Quale personaggio Nintendo è famoso per il cappello rosso e i baffi?",
+    "options": [
+      "Luigi",
+      "Mario",
+      "Sonic",
+      "Kirby"
+    ],
+    "correctAnswerIndex": 1
+  },
+  {
+    "text": "Di che colore è Sonic il riccio?",
+    "options": [
+      "Rosso",
+      "Verde",
+      "Blu",
+      "Giallo"
+    ],
+    "correctAnswerIndex": 2
+  },
+  {
+    "text": "Come si chiama il Pokémon più famoso, giallo e con le guance rosse?",
+    "options": [
+      "Charmander",
+      "Pikachu",
+      "Bulbasaur",
+      "Squirtle"
+    ],
+    "correctAnswerIndex": 1
+  }
+]
