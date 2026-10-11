@@ -6,6 +6,7 @@ import { InstallPrompt } from '@/components/pwa/install-prompt';
 
 const APP_NAME = "Action Trainer";
 const APP_DESCRIPTION = "Piattaforma di allenamento visivo e giochi per minibasket e baskin";
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 export const metadata: Metadata = {
   applicationName: APP_NAME,
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
     template: "%s | " + APP_NAME,
   },
   description: APP_DESCRIPTION,
-  manifest: "/manifest.webmanifest",
+  manifest: `${BASE_PATH}/manifest.webmanifest`,
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
@@ -25,10 +26,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/icon-192x192.png", sizes: "192x192", type: "image/png" },
-      { url: "/icon-512x512.png", sizes: "512x512", type: "image/png" },
+      { url: `${BASE_PATH}/icon-192x192.png`, sizes: "192x192", type: "image/png" },
+      { url: `${BASE_PATH}/icon-512x512.png`, sizes: "512x512", type: "image/png" },
     ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: `${BASE_PATH}/apple-touch-icon.png`, sizes: "180x180", type: "image/png" }],
   },
 };
 

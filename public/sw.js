@@ -1,4 +1,4 @@
-const CACHE_NAME = 'action-trainer-v2';
+const CACHE_NAME = 'action-trainer-v3';
 const BASE = new URL('./', self.location).pathname;
 const PRECACHE_URLS = [
   BASE,
