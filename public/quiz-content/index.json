@@ -76,5 +76,17 @@
         "id":  "caccia-pallone-inclusivo",
         "type":  "riddle",
         "file":  "caccia-tesoro-pallone-inclusivo.json"
+    },
+    {
+        "title":  "Titoli di Film",
+        "id":  "mimando-film",
+        "type":  "mimando",
+        "file":  "titoli-film.json"
+    },
+    {
+        "title":  "Titoli di Canzoni",
+        "id":  "mimando-canzoni",
+        "type":  "mimando",
+        "file":  "titoli-canzoni.json"
     }
 ]

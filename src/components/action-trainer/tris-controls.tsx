@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "../ui
 import { RefreshCw } from "lucide-react";
 import { Label } from "../ui/label";
 import { RadioGroup, RadioGroupItem } from "../ui/radio-group";
+import { TurnModeSelector } from "./turn-mode-selector";
 import { cn } from "@/lib/utils";
 
 
@@ -39,7 +40,9 @@ const IconO = ({ className }: { className?: string }) => (
 
 export function TrisControls() {
   const { trisSettings, setTrisSettings, resetTrisGame } = useSettings();
-  const { winner, currentPlayer, isGameOver } = trisSettings;
+  const { winner, currentPlayer, isGameOver, turnMode, turnActive } = trisSettings;
+  // In conquistato, finché il turno non è assegnato nessun giocatore è selezionato.
+  const selectedPlayer = turnMode === 'conquistato' && !turnActive ? '' : currentPlayer;
 
   const getStatusMessage = () => {
     if (winner) {
@@ -51,13 +54,24 @@ export function TrisControls() {
     if (isGameOver) {
         return "Partita finita!";
     }
+    if (turnMode === 'conquistato' && !turnActive) {
+      return "Turno da assegnare: scegli il giocatore che ha superato l'attività.";
+    }
     return `È il turno del giocatore ${currentPlayer}`;
   };
 
   const handlePlayerChange = (value: string) => {
     if(!isGameOver) {
-      setTrisSettings(prev => ({...prev, currentPlayer: value as 'X' | 'O'}))
+      setTrisSettings(prev => ({...prev, currentPlayer: value as 'X' | 'O', turnActive: true}))
     }
+  }
+
+  const handleTurnModeChange = (mode: 'classico' | 'conquistato') => {
+    setTrisSettings(prev => ({
+      ...prev,
+      turnMode: mode,
+      turnActive: mode === 'classico' ? true : false,
+    }));
   }
   
   return (
@@ -67,17 +81,19 @@ export function TrisControls() {
         <CardDescription>Un classico gioco di strategia. Seleziona quale giocatore deve fare la prossima mossa.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
+        <TurnModeSelector value={turnMode} onChange={handleTurnModeChange} />
+
         <div className="space-y-3">
-            <Label>Prossimo a muovere</Label>
+            <Label>{turnMode === 'conquistato' ? 'Assegna il turno a' : 'Prossimo a muovere'}</Label>
             <RadioGroup 
-                value={currentPlayer} 
+                value={selectedPlayer} 
                 onValueChange={handlePlayerChange}
                 className="grid grid-cols-2 gap-4"
                 disabled={isGameOver}
             >
                 <Label htmlFor="playerX" className={cn(
                     "flex items-center gap-3 cursor-pointer p-3 rounded-md border-2 bg-card transition-colors",
-                    currentPlayer === 'X' ? 'border-primary bg-primary/10' : 'border-border'
+                    selectedPlayer === 'X' ? 'border-primary bg-primary/10' : 'border-border'
                 )}>
                     <RadioGroupItem value="X" id="playerX" className="sr-only" />
                     <div className="w-6 h-6"><IconX className="text-primary" /></div>
@@ -86,7 +102,7 @@ export function TrisControls() {
                 
                 <Label htmlFor="playerO" className={cn(
                     "flex items-center gap-3 cursor-pointer p-3 rounded-md border-2 bg-card transition-colors",
-                    currentPlayer === 'O' ? 'border-accent bg-accent/10' : 'border-border'
+                    selectedPlayer === 'O' ? 'border-accent bg-accent/10' : 'border-border'
                 )}>
                     <RadioGroupItem value="O" id="playerO" className="sr-only" />
                     <div className="w-6 h-6"><IconO className="text-accent" /></div>

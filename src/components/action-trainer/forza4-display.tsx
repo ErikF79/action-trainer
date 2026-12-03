@@ -22,10 +22,20 @@ const Cell = ({ value }: { value: 'Red' | 'Yellow' | null }) => {
 
 export function Forza4Display() {
   const { forza4Settings, handleForza4Move } = useSettings();
-  const { board, isGameOver, winner } = forza4Settings;
+  const { board, isGameOver, winner, turnMode, turnActive, currentPlayer } = forza4Settings;
 
   return (
     <div className="flex flex-col items-center justify-center w-full h-full gap-4">
+      {turnMode === 'conquistato' && !isGameOver && (
+        <p className={cn(
+          "text-sm md:text-base font-semibold rounded-full border px-4 py-1.5",
+          turnActive ? "border-primary bg-primary/10 text-primary" : "border-accent bg-accent/10 text-accent"
+        )}>
+          {turnActive
+            ? `Turno di Giocatore ${currentPlayer === 'Red' ? 'Rosso' : 'Giallo'}`
+            : 'Turno da assegnare dai controlli'}
+        </p>
+      )}
       <div 
         className={cn(
             "p-2 md:p-4 bg-blue-950 rounded-xl shadow-2xl",

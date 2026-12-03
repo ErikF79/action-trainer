@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "../ui
 import { RefreshCw } from "lucide-react";
 import { Label } from "../ui/label";
 import { RadioGroup, RadioGroupItem } from "../ui/radio-group";
+import { TurnModeSelector } from "./turn-mode-selector";
 import { cn } from "@/lib/utils";
 
 const PlayerIcon = ({ color }: { color: 'red' | 'yellow' }) => (
@@ -19,7 +20,9 @@ const PlayerIcon = ({ color }: { color: 'red' | 'yellow' }) => (
 
 export function Forza4Controls() {
   const { forza4Settings, setForza4Settings, resetForza4Game } = useSettings();
-  const { winner, currentPlayer, isGameOver } = forza4Settings;
+  const { winner, currentPlayer, isGameOver, turnMode, turnActive } = forza4Settings;
+  // In conquistato, finché il turno non è assegnato nessun giocatore è selezionato.
+  const selectedPlayer = turnMode === 'conquistato' && !turnActive ? '' : currentPlayer;
 
   const getStatusMessage = () => {
     if (winner) {
@@ -31,13 +34,24 @@ export function Forza4Controls() {
     if (isGameOver) {
         return "Partita finita!";
     }
+    if (turnMode === 'conquistato' && !turnActive) {
+      return "Turno da assegnare: scegli il giocatore che ha superato l'attività.";
+    }
     return `È il turno del giocatore ${currentPlayer === 'Red' ? 'Rosso' : 'Giallo'}`;
   };
 
   const handlePlayerChange = (value: string) => {
     if(!isGameOver) {
-       setForza4Settings(prev => ({...prev, currentPlayer: value as 'Red' | 'Yellow'}))
+       setForza4Settings(prev => ({...prev, currentPlayer: value as 'Red' | 'Yellow', turnActive: true}))
     }
+  }
+
+  const handleTurnModeChange = (mode: 'classico' | 'conquistato') => {
+    setForza4Settings(prev => ({
+      ...prev,
+      turnMode: mode,
+      turnActive: mode === 'classico' ? true : false,
+    }));
   }
   
   return (
@@ -47,17 +61,19 @@ export function Forza4Controls() {
         <CardDescription>Unisci quattro pedine per vincere.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
+        <TurnModeSelector value={turnMode} onChange={handleTurnModeChange} />
+
         <div className="space-y-3">
-            <Label>Prossimo a muovere</Label>
+            <Label>{turnMode === 'conquistato' ? 'Assegna il turno a' : 'Prossimo a muovere'}</Label>
              <RadioGroup 
-                value={currentPlayer} 
+                value={selectedPlayer} 
                 onValueChange={handlePlayerChange}
                 className="grid grid-cols-2 gap-4"
                 disabled={isGameOver}
             >
                 <Label htmlFor="playerRed" className={cn(
                     "flex items-center gap-3 cursor-pointer p-3 rounded-md border-2 bg-card transition-colors",
-                    currentPlayer === 'Red' ? 'border-destructive bg-destructive/10' : 'border-border'
+                    selectedPlayer === 'Red' ? 'border-destructive bg-destructive/10' : 'border-border'
                 )}>
                     <RadioGroupItem value="Red" id="playerRed" className="sr-only" />
                     <PlayerIcon color="red" />
@@ -66,7 +82,7 @@ export function Forza4Controls() {
                 
                 <Label htmlFor="playerYellow" className={cn(
                     "flex items-center gap-3 cursor-pointer p-3 rounded-md border-2 bg-card transition-colors",
-                    currentPlayer === 'Yellow' ? 'border-accent bg-accent/10' : 'border-border'
+                    selectedPlayer === 'Yellow' ? 'border-accent bg-accent/10' : 'border-border'
                 )}>
                     <RadioGroupItem value="Yellow" id="playerYellow" className="sr-only" />
                     <PlayerIcon color="yellow" />

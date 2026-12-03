@@ -7,6 +7,7 @@ import { useToast } from '@/hooks/use-toast';
 import { icons } from 'lucide-react';
 import { speak, primeVoices } from '@/lib/speech';
 import { sfx } from '@/lib/audio';
+import { buildCrosswordLayout } from '@/lib/crossword-builder';
 
 // --- Types ---
 type ArrowDirection = "up" | "down" | "left" | "right" | "stop";
@@ -17,6 +18,10 @@ type Forza4Player = 'Red' | 'Yellow';
 type Forza4CellValue = Forza4Player | null;
 type TrafficLightTimingMode = "fixed" | "random" | "sequence";
 type SpeederGameState = 'idle' | 'waiting' | 'running' | 'roundOver' | 'gameOver';
+
+// Modalità di turno: classico (il turno passa sempre) o turno conquistato
+// (chi ha successo nell'attività extra mantiene il turno), come in FreeTime.
+export type TurnMode = 'classico' | 'conquistato';
 
 type SpeederTeam = {
   id: number;
@@ -86,6 +91,9 @@ interface TrisSettings {
   currentPlayer: TrisPlayer;
   winner: TrisPlayer | 'Draw' | null;
   isGameOver: boolean;
+  turnMode: TurnMode;
+  // In "turno conquistato": true solo quando il turno è stato assegnato manualmente.
+  turnActive: boolean;
 }
 
 interface Forza4Settings {
@@ -93,6 +101,9 @@ interface Forza4Settings {
   currentPlayer: Forza4Player;
   winner: Forza4Player | 'Draw' | null;
   isGameOver: boolean;
+  turnMode: TurnMode;
+  // In "turno conquistato": true solo quando il turno è stato assegnato manualmente.
+  turnActive: boolean;
 }
 
 export interface QuizQuestion {
@@ -114,6 +125,7 @@ interface QuizSettings {
   teams: Team[];
   isQuizOver: boolean;
   selectedTeamId: number | null;
+  turnMode: TurnMode;
   addTeam: () => void;
   removeTeam: (teamId: number) => void;
   updateTeamName: (teamId: number, name: string) => void;
@@ -146,6 +158,7 @@ interface MemorySettings {
   currentPlayerId: number | null;
   scores: Record<number, number>;
   isGameOver: boolean;
+  turnMode: TurnMode;
 }
 
 
@@ -204,13 +217,87 @@ interface SequenceGameSettings {
   soundEnabled: boolean;
 }
 
-// --- Phrase Guesser (Hangman) Game Types ---
-type PhraseGuesserStatus = 'playing' | 'won' | 'lost';
-interface PhraseGuesserSettings {
+// --- Impiccato (ex Phrase Guesser) Game Types ---
+type ImpiccatoStatus = 'playing' | 'won' | 'lost';
+export interface ImpiccatoSettings {
   phraseToGuess: string;
   guessedLetters: string[];
   wrongGuesses: string[];
-  status: PhraseGuesserStatus;
+  status: ImpiccatoStatus;
+  mode: TurnMode;
+  currentTeamId: number | null;
+  scores: Record<number, number>;
+  errorsByTeam: Record<number, number>;
+}
+
+// --- Mastermind Game Types ---
+export type MastermindDifficulty = 'easy' | 'medium' | 'hard';
+export interface MastermindGuess {
+  colors: string[];
+  black: number;
+  white: number;
+  teamId: number | null;
+}
+export interface MastermindSettings {
+  difficulty: MastermindDifficulty;
+  code: string[];
+  length: number;
+  palette: string[];
+  maxAttempts: number;
+  guesses: MastermindGuess[];
+  status: 'idle' | 'playing' | 'won' | 'lost';
+  mode: TurnMode;
+  currentTeamId: number | null;
+  scores: Record<number, number>;
+}
+
+// --- Indovina mimando (Charades) Game Types ---
+export interface CharadesItem {
+  id: number;
+  category: string;
+  text: string;
+}
+export interface CharadesSettings {
+  mode: TurnMode;
+  currentTeamId: number | null;
+  items: CharadesItem[];
+  activeItem: CharadesItem | null;
+  status: 'idle' | 'playing' | 'resolved';
+  scores: Record<number, number>;
+  roundsPlayed: number;
+  lastResolveCorrect: boolean | null;
+  /** Squadra che ha giocato l'ultima manche (serve per il feedback post-manche). */
+  lastTeamId: number | null;
+}
+
+// --- Cruciverba Game Types ---
+export interface CrosswordEntry {
+  answer: string;
+  clue: string;
+  direction: 'across' | 'down';
+  row: number;
+  col: number;
+  number: number;
+  awarded: boolean;
+}
+export interface CrosswordCell {
+  row: number;
+  col: number;
+  letter: string;
+  revealed: boolean;
+  currentLetter: string | null;
+}
+export interface CrosswordSettings {
+  title: string;
+  entries: CrosswordEntry[];
+  cells: CrosswordCell[];
+  dropped: string[];
+  status: 'idle' | 'playing' | 'won';
+  movesPlayed: number;
+  mode: TurnMode;
+  currentTeamId: number | null;
+  scores: Record<number, number>;
+  lastMessage: string;
 }
 
 // --- Scoreboard Types ---
@@ -330,10 +417,29 @@ interface SettingsContextType {
   startSequenceGame: () => void;
   handleSequencePadClick: (color: string) => void;
 
-  phraseGuesserSettings: PhraseGuesserSettings;
-  setPhraseGuesserSettings: React.Dispatch<React.SetStateAction<PhraseGuesserSettings>>;
-  startNewPhraseGuesserGame: () => void;
-  handlePhraseGuess: (letter: string) => void;
+  impiccatoSettings: ImpiccatoSettings;
+  setImpiccatoSettings: React.Dispatch<React.SetStateAction<ImpiccatoSettings>>;
+  startNewImpiccatoGame: () => void;
+  handleImpiccatoGuess: (letter: string) => void;
+
+  mastermindSettings: MastermindSettings;
+  setMastermindSettings: React.Dispatch<React.SetStateAction<MastermindSettings>>;
+  startMastermindGame: (difficulty?: MastermindDifficulty, secretCode?: string) => void;
+  handleMastermindGuess: (colors: string[]) => void;
+
+  charadesSettings: CharadesSettings;
+  setCharadesSettings: React.Dispatch<React.SetStateAction<CharadesSettings>>;
+  setCharadesItems: (items: { category: string; text: string }[]) => void;
+  addCharadesItem: (category: string, text: string) => void;
+  drawCharadesItem: () => void;
+  resolveCharades: (correct: boolean) => void;
+
+  cruciverbaSettings: CrosswordSettings;
+  setCruciverbaSettings: React.Dispatch<React.SetStateAction<CrosswordSettings>>;
+  startCrosswordGame: (title: string, rawEntries: { answer: string; clue: string }[]) => void;
+  guessCrosswordWord: (entryIndex: number, word: string) => void;
+  revealCrosswordLetter: (letter: string) => void;
+  passCrosswordTurn: () => void;
   
   scoreboardSettings: ScoreboardSettings;
   setScoreboardSettings: React.Dispatch<React.SetStateAction<ScoreboardSettings>>;
@@ -369,6 +475,35 @@ const SettingsContext = createContext<SettingsContextType | undefined>(undefined
 
 const FORZA4_ROWS = 6;
 const FORZA4_COLS = 7;
+
+// --- Impiccato ---
+export const HANGMAN_MAX_ERRORS = 6;
+
+// --- Mastermind (come in FreeTime) ---
+const MASTERMIND_COLORS = ['R', 'G', 'B', 'Y', 'O', 'P'];
+export const MASTERMIND_COLOR_NAMES: Record<string, string> = {
+  R: 'Rosso', G: 'Verde', B: 'Blu', Y: 'Giallo', O: 'Arancio', P: 'Viola',
+};
+export const MASTERMIND_DIFFICULTIES: Record<MastermindDifficulty, { length: number; colors: number; attempts: number; label: string }> = {
+  easy: { length: 3, colors: 4, attempts: 12, label: 'Facile' },
+  medium: { length: 4, colors: 5, attempts: 10, label: 'Media' },
+  hard: { length: 4, colors: 6, attempts: 8, label: 'Difficile' },
+};
+
+// --- Cruciverba (economia come in FreeTime) ---
+export const CROSSWORD_WORD_POINTS = 5;
+export const CROSSWORD_LETTER_COST = 15;
+
+// Passa il turno alla squadra successiva (lista di squadre condivisa del quiz).
+const nextTeamIdFrom = (teams: Team[], currentId: number | null): number | null => {
+  if (teams.length === 0) return null;
+  const idx = teams.findIndex(t => t.id === currentId);
+  if (idx === -1) return teams[0].id;
+  return teams[(idx + 1) % teams.length].id;
+};
+
+const zeroScoresFor = (teams: Team[]): Record<number, number> =>
+  teams.reduce((acc, team) => ({ ...acc, [team.id]: 0 }), {});
 
 const createEmptyForza4Board = (): Forza4CellValue[][] => {
   return Array.from({ length: FORZA4_ROWS }, () => Array(FORZA4_COLS).fill(null));
@@ -447,6 +582,7 @@ const initialMemorySettings: MemorySettings = {
   currentPlayerId: initialTeams[0]?.id ?? null,
   scores: initialTeams.reduce((acc, team) => ({ ...acc, [team.id]: 0 }), {}),
   isGameOver: false,
+  turnMode: 'classico',
 };
 
 const initialSequenceGameSettings: SequenceGameSettings = {
@@ -460,12 +596,54 @@ const initialSequenceGameSettings: SequenceGameSettings = {
     soundEnabled: true,
 };
 
-const initialPhraseGuesserSettings: PhraseGuesserSettings = {
+const initialImpiccatoSettings: ImpiccatoSettings = {
     phraseToGuess: "Ciao Mondo",
     guessedLetters: [],
     wrongGuesses: [],
     status: 'playing',
-}
+    mode: 'conquistato',
+    currentTeamId: initialTeams[0]?.id ?? null,
+    scores: initialTeams.reduce((acc, team) => ({ ...acc, [team.id]: 0 }), {}),
+    errorsByTeam: {},
+};
+
+const initialMastermindSettings: MastermindSettings = {
+    difficulty: 'medium',
+    code: [],
+    length: MASTERMIND_DIFFICULTIES.medium.length,
+    palette: MASTERMIND_COLORS.slice(0, MASTERMIND_DIFFICULTIES.medium.colors),
+    maxAttempts: MASTERMIND_DIFFICULTIES.medium.attempts,
+    guesses: [],
+    status: 'idle',
+    mode: 'classico',
+    currentTeamId: initialTeams[0]?.id ?? null,
+    scores: {},
+};
+
+const initialCharadesSettings: CharadesSettings = {
+    mode: 'classico',
+    currentTeamId: initialTeams[0]?.id ?? null,
+    items: [],
+    activeItem: null,
+    status: 'idle',
+    scores: {},
+    roundsPlayed: 0,
+    lastResolveCorrect: null,
+    lastTeamId: null,
+};
+
+const initialCrosswordSettings: CrosswordSettings = {
+    title: '',
+    entries: [],
+    cells: [],
+    dropped: [],
+    status: 'idle',
+    movesPlayed: 0,
+    mode: 'classico',
+    currentTeamId: initialTeams[0]?.id ?? null,
+    scores: {},
+    lastMessage: '',
+};
 
 const initialScoreboardSettings: ScoreboardSettings = {
     teams: [...initialTeams],
@@ -523,6 +701,8 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
     currentPlayer: 'X',
     winner: null,
     isGameOver: false,
+    turnMode: 'classico',
+    turnActive: true,
   });
 
   const [forza4Settings, setForza4Settings] = useState<Forza4Settings>({
@@ -530,6 +710,8 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
     currentPlayer: 'Red',
     winner: null,
     isGameOver: false,
+    turnMode: 'classico',
+    turnActive: true,
   });
 
   const [quizSettings, setQuizSettings] = useState<Omit<QuizSettings, 'addTeam' | 'removeTeam' | 'updateTeamName'>>({
@@ -538,6 +720,7 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
     teams: initialTeams,
     isQuizOver: false,
     selectedTeamId: initialTeams[0]?.id ?? null,
+    turnMode: 'classico',
   });
 
   const [speederSettings, setSpeederSettings] = useState<SpeederSettings>({
@@ -555,7 +738,10 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
   const [memorySettings, setMemorySettings] = useState<MemorySettings>(initialMemorySettings);
   const [tournamentSettings, setTournamentSettings] = useState<TournamentSettings>(initialTournamentSettings);
   const [sequenceGameSettings, setSequenceGameSettings] = useState<SequenceGameSettings>(initialSequenceGameSettings);
-  const [phraseGuesserSettings, setPhraseGuesserSettings] = useState<PhraseGuesserSettings>(initialPhraseGuesserSettings);
+  const [impiccatoSettings, setImpiccatoSettings] = useState<ImpiccatoSettings>(initialImpiccatoSettings);
+  const [mastermindSettings, setMastermindSettings] = useState<MastermindSettings>(initialMastermindSettings);
+  const [charadesSettings, setCharadesSettings] = useState<CharadesSettings>(initialCharadesSettings);
+  const [cruciverbaSettings, setCruciverbaSettings] = useState<CrosswordSettings>(initialCrosswordSettings);
   const [scoreboardSettings, setScoreboardSettings] = useState<ScoreboardSettings>(initialScoreboardSettings);
   const [riddleHuntSettings, setRiddleHuntSettings] = useState<RiddleHuntSettings>(initialRiddleHuntSettings);
   const [musicSettings, setMusicSettings] = useState<MusicSettings>({
@@ -629,6 +815,34 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
           currentPlayerId: newCurrentPlayerId,
       };
     });
+
+    // Impiccato
+    setImpiccatoSettings(prev => ({
+      ...prev,
+      scores: quizSettings.teams.reduce((acc, team) => ({ ...acc, [team.id]: prev.scores[team.id] || 0 }), {}),
+      currentTeamId: currentTeamIds.includes(prev.currentTeamId!) ? prev.currentTeamId : quizSettings.teams[0]?.id ?? null,
+    }));
+
+    // Mastermind
+    setMastermindSettings(prev => ({
+      ...prev,
+      scores: quizSettings.teams.reduce((acc, team) => ({ ...acc, [team.id]: prev.scores[team.id] || 0 }), {}),
+      currentTeamId: currentTeamIds.includes(prev.currentTeamId!) ? prev.currentTeamId : quizSettings.teams[0]?.id ?? null,
+    }));
+
+    // Indovina mimando
+    setCharadesSettings(prev => ({
+      ...prev,
+      scores: quizSettings.teams.reduce((acc, team) => ({ ...acc, [team.id]: prev.scores[team.id] || 0 }), {}),
+      currentTeamId: currentTeamIds.includes(prev.currentTeamId!) ? prev.currentTeamId : quizSettings.teams[0]?.id ?? null,
+    }));
+
+    // Cruciverba
+    setCruciverbaSettings(prev => ({
+      ...prev,
+      scores: quizSettings.teams.reduce((acc, team) => ({ ...acc, [team.id]: prev.scores[team.id] || 0 }), {}),
+      currentTeamId: currentTeamIds.includes(prev.currentTeamId!) ? prev.currentTeamId : quizSettings.teams[0]?.id ?? null,
+    }));
 
   }, [quizSettings.teams]);
 
@@ -714,6 +928,10 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
         }
         return prev;
       }
+      if (prev.turnMode === 'conquistato' && !prev.turnActive) {
+        toast({ title: "Turno non assegnato", description: "Assegna prima il turno a un giocatore dai controlli.", variant: "destructive" });
+        return prev;
+      }
   
       const newBoard = [...prev.board];
       newBoard[index] = prev.currentPlayer;
@@ -739,6 +957,8 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
         currentPlayer: localIsGameOver ? prev.currentPlayer : nextPlayer,
         winner: localWinner,
         isGameOver: localIsGameOver,
+        // Turno conquistato: la mossa consuma il turno, va riassegnato manualmente.
+        turnActive: prev.turnMode === 'conquistato' ? false : prev.turnActive,
       };
     });
   };
@@ -749,6 +969,7 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
       board: Array(9).fill(null),
       winner: null,
       isGameOver: false,
+      turnActive: prev.turnMode === 'conquistato' ? false : true,
     }));
   };
   
@@ -801,6 +1022,10 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
             }
             return prev;
         }
+        if (prev.turnMode === 'conquistato' && !prev.turnActive) {
+            toast({ title: "Turno non assegnato", description: "Assegna prima il turno a un giocatore dai controlli.", variant: "destructive" });
+            return prev;
+        }
 
         const newBoard = prev.board.map(row => [...row]);
         
@@ -832,7 +1057,9 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
             board: newBoard,
             winner: newWinner,
             isGameOver: isGameOver,
-            currentPlayer: isGameOver ? prev.currentPlayer : nextPlayer
+            currentPlayer: isGameOver ? prev.currentPlayer : nextPlayer,
+            // Turno conquistato: la mossa consuma il turno, va riassegnato manualmente.
+            turnActive: prev.turnMode === 'conquistato' ? false : prev.turnActive,
         };
     });
   };
@@ -843,6 +1070,7 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
       board: createEmptyForza4Board(),
       winner: null,
       isGameOver: false,
+      turnActive: prev.turnMode === 'conquistato' ? false : true,
     }));
   };
 
@@ -917,20 +1145,28 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
           }
         }
 
+        // Classico: il turno passa sempre. Turno conquistato: chi risponde bene continua.
+        const newSelectedTeamId = prev.turnMode === 'classico'
+          ? nextTeamIdFrom(prev.teams, selectedTeamId)
+          : selectedTeamId;
+
         return {
           ...prev,
           questions: newQuestions,
           teams: newTeams,
           isQuizOver,
+          selectedTeamId: newSelectedTeamId,
         };
       } else {
         questionToUpdate.incorrectAttempts = [...questionToUpdate.incorrectAttempts, optionIndex];
         questionToUpdate.answeredBy = selectedTeamId;
         newQuestions[currentQuestionIndex] = questionToUpdate;
 
+        // Risposta sbagliata: in entrambe le modalità il turno passa alla squadra successiva.
         return {
           ...prev,
           questions: newQuestions,
+          selectedTeamId: nextTeamIdFrom(prev.teams, selectedTeamId),
         };
       }
     });
@@ -1134,6 +1370,7 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
       currentPlayerId: quizSettings.teams[0]?.id ?? null,
       scores: quizSettings.teams.reduce((acc, team) => ({ ...acc, [team.id]: 0 }), {}),
       isGameOver: false,
+      turnMode: memorySettings.turnMode,
     });
   };
 
@@ -1182,6 +1419,10 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
             flippedCards: [], // Reset flipped cards immediately
             scores: newScores,
             isGameOver: isGameNowOver,
+            // Classico: coppia trovata → turno successivo. Conquistato: si continua a giocare.
+            currentPlayerId: prev.turnMode === 'classico'
+              ? nextTeamIdFrom(quizSettings.teams, currentPlayerId)
+              : currentPlayerId,
           };
 
         } else {
@@ -1589,9 +1830,9 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
         });
     };
 
-    // --- Phrase Guesser Logic ---
-    const startNewPhraseGuesserGame = () => {
-        setPhraseGuesserSettings(prev => {
+    // --- Impiccato Logic (come in FreeTime: max 6 errori per squadra, il turno salta le squadre eliminate) ---
+    const startNewImpiccatoGame = () => {
+        setImpiccatoSettings(prev => {
             if (!prev.phraseToGuess.trim()) {
                 toast({ title: "Frase Mancante", description: "Inserisci una frase da indovinare prima di iniziare.", variant: "destructive"});
                 return prev;
@@ -1601,42 +1842,447 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
                 guessedLetters: [],
                 wrongGuesses: [],
                 status: 'playing',
+                currentTeamId: quizSettings.teams[0]?.id ?? null,
+                scores: zeroScoresFor(quizSettings.teams),
+                errorsByTeam: {},
             }
         });
     }
 
-    const handlePhraseGuess = (letter: string) => {
-        setPhraseGuesserSettings(prev => {
+    const handleImpiccatoGuess = (letter: string) => {
+        setImpiccatoSettings(prev => {
             if (prev.status !== 'playing' || prev.guessedLetters.includes(letter)) {
                 return prev;
             }
+            const teams = quizSettings.teams;
+            if (teams.length === 0) return prev;
+            const currentTeamId = prev.currentTeamId ?? teams[0].id;
 
             const newGuessedLetters = [...prev.guessedLetters, letter];
             const phrase = prev.phraseToGuess.toUpperCase();
 
+            // Passa il turno alla squadra successiva che non è ancora eliminata (6 errori).
+            const advanceTurn = (errors: Record<number, number>): number => {
+                let idx = teams.findIndex(t => t.id === currentTeamId);
+                for (let i = 0; i < teams.length; i++) {
+                    idx = (idx + 1) % teams.length;
+                    if ((errors[teams[idx].id] ?? 0) < HANGMAN_MAX_ERRORS) return teams[idx].id;
+                }
+                return currentTeamId;
+            };
+
             if (phrase.includes(letter)) {
-                // Correct guess
                 const phraseChars = phrase.replace(/[^A-Z]/g, '').split('');
                 const uniqueChars = [...new Set(phraseChars)];
                 const hasWon = uniqueChars.every(char => newGuessedLetters.includes(char));
-                
+                const occurrences = phraseChars.filter(c => c === letter).length;
+
+                const newScores = {
+                    ...prev.scores,
+                    [currentTeamId]: (prev.scores[currentTeamId] ?? 0) + occurrences,
+                };
+
+                if (hasWon) {
+                    return {
+                        ...prev,
+                        guessedLetters: newGuessedLetters,
+                        status: 'won' as const,
+                        scores: newScores,
+                    };
+                }
+                // Classico: il turno passa sempre. Conquistato: lettera giusta → si continua.
                 return {
                     ...prev,
                     guessedLetters: newGuessedLetters,
-                    status: hasWon ? 'won' : 'playing',
+                    status: 'playing' as const,
+                    scores: newScores,
+                    currentTeamId: prev.mode === 'classico' ? advanceTurn(prev.errorsByTeam) : currentTeamId,
                 };
-            } else {
-                // Wrong guess
-                const newWrongGuesses = [...prev.wrongGuesses, letter];
-                const hasLost = newWrongGuesses.length >= 6;
+            }
 
+            // Lettera sbagliata: +1 errore alla squadra in turno.
+            const newErrors = {
+                ...prev.errorsByTeam,
+                [currentTeamId]: (prev.errorsByTeam[currentTeamId] ?? 0) + 1,
+            };
+            const newWrongGuesses = [...prev.wrongGuesses, letter];
+            const allEliminated = teams.every(t => (newErrors[t.id] ?? 0) >= HANGMAN_MAX_ERRORS);
+            const alphabetUsed = newGuessedLetters.length >= 26;
+
+            if (allEliminated || alphabetUsed) {
                 return {
                     ...prev,
                     guessedLetters: newGuessedLetters,
                     wrongGuesses: newWrongGuesses,
-                    status: hasLost ? 'lost' : 'playing',
+                    errorsByTeam: newErrors,
+                    status: 'lost' as const,
                 };
             }
+
+            return {
+                ...prev,
+                guessedLetters: newGuessedLetters,
+                wrongGuesses: newWrongGuesses,
+                errorsByTeam: newErrors,
+                status: 'playing' as const,
+                currentTeamId: advanceTurn(newErrors),
+            };
+        });
+    };
+
+    // --- Mastermind Logic ---
+    const startMastermindGame = (difficulty: MastermindDifficulty = mastermindSettings.difficulty, secretCode?: string) => {
+        const conf = MASTERMIND_DIFFICULTIES[difficulty] ?? MASTERMIND_DIFFICULTIES.medium;
+        const palette = MASTERMIND_COLORS.slice(0, conf.colors);
+
+        const cleaned = (secretCode ?? '').toUpperCase().replace(/\s+/g, '');
+        const isValidCode = cleaned.length === conf.length && cleaned.split('').every(c => palette.includes(c));
+        const code = isValidCode
+            ? cleaned.split('')
+            : Array.from({ length: conf.length }, () => palette[Math.floor(Math.random() * palette.length)]);
+
+        setMastermindSettings(prev => ({
+            ...prev,
+            difficulty,
+            code,
+            length: conf.length,
+            palette,
+            maxAttempts: conf.attempts,
+            guesses: [],
+            status: 'playing' as const,
+            currentTeamId: quizSettings.teams[0]?.id ?? null,
+            scores: zeroScoresFor(quizSettings.teams),
+        }));
+
+        if (secretCode && !isValidCode) {
+            toast({ title: "Codice non valido", description: `Il codice deve avere ${conf.length} colori della tavolozza: ${palette.join(', ')}. Scegli un codice casuale.`, variant: "destructive" });
+        }
+    };
+
+    const handleMastermindGuess = (colors: string[]) => {
+        setMastermindSettings(prev => {
+            if (prev.status !== 'playing') return prev;
+            if (colors.length !== prev.length || colors.some(c => !prev.palette.includes(c))) {
+                toast({ title: "Tentativo non valido", description: "Scegli un colore per ogni casella del codice.", variant: "destructive" });
+                return prev;
+            }
+            const teams = quizSettings.teams;
+            const currentTeamId = prev.currentTeamId ?? teams[0]?.id ?? null;
+
+            // Nero: colore giusto al posto giusto. Bianco: colore giusto ma spostato.
+            let black = 0;
+            const codeRest: string[] = [];
+            const guessRest: string[] = [];
+            for (let i = 0; i < prev.length; i++) {
+                if (colors[i] === prev.code[i]) black++;
+                else {
+                    codeRest.push(prev.code[i]);
+                    guessRest.push(colors[i]);
+                }
+            }
+            let white = 0;
+            for (const c of guessRest) {
+                const idx = codeRest.indexOf(c);
+                if (idx !== -1) {
+                    white++;
+                    codeRest.splice(idx, 1);
+                }
+            }
+
+            const newGuesses = [...prev.guesses, { colors, black, white, teamId: currentTeamId }];
+
+            if (black === prev.length) {
+                return {
+                    ...prev,
+                    guesses: newGuesses,
+                    status: 'won' as const,
+                    scores: currentTeamId !== null
+                        ? { ...prev.scores, [currentTeamId]: (prev.scores[currentTeamId] ?? 0) + 1 }
+                        : prev.scores,
+                };
+            }
+            if (newGuesses.length >= prev.maxAttempts) {
+                return { ...prev, guesses: newGuesses, status: 'lost' as const };
+            }
+            // Turno conquistato: almeno un colore giusto → si continua a indovinare.
+            const keepTurn = prev.mode === 'conquistato' && (black > 0 || white > 0);
+            return {
+                ...prev,
+                guesses: newGuesses,
+                currentTeamId: keepTurn ? currentTeamId : nextTeamIdFrom(teams, currentTeamId),
+            };
+        });
+    };
+
+    // --- Indovina mimando Logic ---
+    const setCharadesItems = (items: { category: string; text: string }[]) => {
+        setCharadesSettings(prev => ({
+            ...prev,
+            items: items.map((it, index) => ({ id: Date.now() + index, category: it.category, text: it.text })),
+        }));
+    };
+
+    const addCharadesItem = (category: string, text: string) => {
+        setCharadesSettings(prev => ({
+            ...prev,
+            items: [...prev.items, { id: Date.now() + prev.items.length, category, text }],
+        }));
+    };
+
+    const drawCharadesItem = () => {
+        setCharadesSettings(prev => {
+            if (prev.items.length === 0) {
+                toast({ title: "Nessun contenuto", description: "Aggiungi un titolo oppure carica la libreria prima di iniziare.", variant: "destructive" });
+                return prev;
+            }
+            const teams = quizSettings.teams;
+            const pool = prev.activeItem ? prev.items.filter(it => it.id !== prev.activeItem!.id) : prev.items;
+            const candidates = pool.length > 0 ? pool : prev.items;
+            const pick = candidates[Math.floor(Math.random() * candidates.length)];
+            return {
+                ...prev,
+                activeItem: pick,
+                status: 'playing' as const,
+                lastResolveCorrect: null,
+                lastTeamId: null,
+                currentTeamId: prev.currentTeamId ?? teams[0]?.id ?? null,
+            };
+        });
+    };
+
+    const resolveCharades = (correct: boolean) => {
+        setCharadesSettings(prev => {
+            if (prev.status !== 'playing' || !prev.activeItem) return prev;
+            const teams = quizSettings.teams;
+            const currentTeamId = prev.currentTeamId ?? teams[0]?.id ?? null;
+            const newScores = correct && currentTeamId !== null
+                ? { ...prev.scores, [currentTeamId]: (prev.scores[currentTeamId] ?? 0) + 1 }
+                : prev.scores;
+            // Turno conquistato: indovinato → la stessa squadra mima ancora.
+            const keepTurn = prev.mode === 'conquistato' && correct;
+            return {
+                ...prev,
+                status: 'resolved' as const,
+                scores: newScores,
+                roundsPlayed: prev.roundsPlayed + 1,
+                lastResolveCorrect: correct,
+                lastTeamId: currentTeamId,
+                currentTeamId: keepTurn ? currentTeamId : nextTeamIdFrom(teams, currentTeamId),
+            };
+        });
+    };
+
+    // --- Cruciverba Logic (economia come in FreeTime: prima lettera gratis, poi 15 punti, parola = 5 punti) ---
+    const startCrosswordGame = (title: string, rawEntries: { answer: string; clue: string }[]) => {
+        const layout = buildCrosswordLayout(rawEntries);
+        if (!layout) {
+            toast({ title: "Schema non valido", description: "Servono almeno due parole con il loro indizio per generare il cruciverba.", variant: "destructive" });
+            return;
+        }
+        const cellMap = new Map<string, CrosswordCell>();
+        for (const e of layout.entries) {
+            const dr = e.direction === 'across' ? 0 : 1;
+            const dc = e.direction === 'across' ? 1 : 0;
+            for (let i = 0; i < e.answer.length; i++) {
+                const r = e.row + dr * i;
+                const c = e.col + dc * i;
+                cellMap.set(`${r},${c}`, { row: r, col: c, letter: e.answer[i], revealed: false, currentLetter: null });
+            }
+        }
+        setCruciverbaSettings(prev => ({
+            ...prev,
+            title,
+            entries: layout.entries.map(e => ({ ...e, awarded: false })),
+            cells: Array.from(cellMap.values()),
+            dropped: layout.dropped,
+            status: 'playing' as const,
+            movesPlayed: 0,
+            currentTeamId: quizSettings.teams[0]?.id ?? null,
+            scores: zeroScoresFor(quizSettings.teams),
+            lastMessage: 'Il primo turno può comprare una lettera gratis (valide su tutto lo schema) oppure tentare subito una parola.',
+        }));
+        if (layout.dropped.length > 0) {
+            toast({ title: "Alcune parole escluse", description: `Nessun incrociamento trovato per: ${layout.dropped.join(', ')}` });
+        }
+    };
+
+    const guessCrosswordWord = (entryIndex: number, word: string) => {
+        setCruciverbaSettings(prev => {
+            if (prev.status !== 'playing') return prev;
+            if (entryIndex < 0 || entryIndex >= prev.entries.length) return prev;
+            const entry = prev.entries[entryIndex];
+            const solvedBefore = entry.answer.split('').every((_, i) => {
+                const dr = entry.direction === 'across' ? 0 : 1;
+                const dc = entry.direction === 'across' ? 1 : 0;
+                return prev.cells.some(c => c.row === entry.row + dr * i && c.col === entry.col + dc * i && c.revealed);
+            });
+            if (solvedBefore) {
+                toast({ title: "Già risolta", description: "Questa parola è già stata trovata.", variant: "destructive" });
+                return prev;
+            }
+
+            const cleaned = word.trim().toUpperCase();
+            if (!cleaned || !/^[A-ZÀ-ÖØ-Þ]+$/.test(cleaned) || cleaned.length !== entry.answer.length) {
+                toast({ title: "Parola non valida", description: `La parola deve avere ${entry.answer.length} lettere.`, variant: "destructive" });
+                return prev;
+            }
+
+            const dr = entry.direction === 'across' ? 0 : 1;
+            const dc = entry.direction === 'across' ? 1 : 0;
+            const positions = entry.answer.split('').map((_, i) => ({ r: entry.row + dr * i, c: entry.col + dc * i }));
+
+            // Compatibilità con le lettere già rivelate nello schema.
+            for (let i = 0; i < positions.length; i++) {
+                const cell = prev.cells.find(cl => cl.row === positions[i].r && cl.col === positions[i].c);
+                if (cell?.revealed && cell.letter !== cleaned[i]) {
+                    toast({ title: "Incompatibile", description: "La parola non è compatibile con le lettere già rivelate.", variant: "destructive" });
+                    return prev;
+                }
+            }
+
+            const teams = quizSettings.teams;
+            const currentTeamId = prev.currentTeamId ?? teams[0]?.id ?? null;
+            const isCorrect = cleaned === entry.answer;
+
+            const newCells = prev.cells.map(cell => {
+                const posIndex = positions.findIndex(p => p.r === cell.row && p.c === cell.col);
+                if (posIndex === -1) return cell;
+                if (isCorrect) return { ...cell, revealed: true, currentLetter: null };
+                return cell.revealed ? cell : { ...cell, currentLetter: cleaned[posIndex] };
+            });
+
+            let newScores = prev.scores;
+            let newEntries = prev.entries;
+            if (isCorrect) {
+                // Premia tutte le parole diventate complete con questo indovinello.
+                newEntries = prev.entries.map((e, idx) => {
+                    if (e.awarded) return e;
+                    const edr = e.direction === 'across' ? 0 : 1;
+                    const edc = e.direction === 'across' ? 1 : 0;
+                    const nowSolved = e.answer.split('').every((_, i) =>
+                        newCells.some(c => c.row === e.row + edr * i && c.col === e.col + edc * i && c.revealed)
+                    );
+                    if (nowSolved && currentTeamId !== null) {
+                        newScores = { ...newScores, [currentTeamId]: (newScores[currentTeamId] ?? 0) + CROSSWORD_WORD_POINTS };
+                        return { ...e, awarded: true };
+                    }
+                    return idx === entryIndex ? { ...e } : e;
+                });
+            }
+
+            const movesPlayed = prev.movesPlayed + 1;
+            if (newCells.every(c => c.revealed)) {
+                return {
+                    ...prev,
+                    entries: newEntries,
+                    cells: newCells,
+                    scores: newScores,
+                    movesPlayed,
+                    status: 'won' as const,
+                    lastMessage: 'Schema completato!',
+                };
+            }
+
+            // Classico: il turno passa sempre. Conquistato: parola indovinata → si continua.
+            const keepTurn = prev.mode === 'conquistato' && isCorrect;
+            return {
+                ...prev,
+                entries: newEntries,
+                cells: newCells,
+                scores: newScores,
+                movesPlayed,
+                currentTeamId: keepTurn ? currentTeamId : nextTeamIdFrom(teams, currentTeamId),
+                lastMessage: isCorrect
+                    ? `Parola corretta! +${CROSSWORD_WORD_POINTS} punti alla squadra.`
+                    : 'Parola inserita ma non corretta: resta in griglia finché qualcuno non la corregge.',
+            };
+        });
+    };
+
+    const revealCrosswordLetter = (letter: string) => {
+        setCruciverbaSettings(prev => {
+            if (prev.status !== 'playing') return prev;
+            const ch = letter.trim().toUpperCase();
+            if (!ch || ch.length !== 1 || !/^[A-ZÀ-ÖØ-Þ]$/.test(ch)) {
+                toast({ title: "Lettera non valida", description: "Inserisci una singola lettera.", variant: "destructive" });
+                return prev;
+            }
+            const teams = quizSettings.teams;
+            const currentTeamId = prev.currentTeamId ?? teams[0]?.id ?? null;
+            const cost = prev.movesPlayed === 0 ? 0 : CROSSWORD_LETTER_COST;
+            if (cost > 0 && currentTeamId !== null && (prev.scores[currentTeamId] ?? 0) < cost) {
+                toast({ title: "Punti insufficienti", description: `Servono almeno ${cost} punti per comprare una lettera.`, variant: "destructive" });
+                return prev;
+            }
+
+            let changed = false;
+            const newCells = prev.cells.map(cell => {
+                if (cell.letter === ch && !cell.revealed) {
+                    changed = true;
+                    return { ...cell, revealed: true, currentLetter: null };
+                }
+                return cell;
+            });
+            if (!changed) {
+                toast({ title: "Lettera non disponibile", description: "Non presente nello schema oppure già rivelata ovunque.", variant: "destructive" });
+                return prev;
+            }
+
+            // Premia le parole completate dalle lettere appena rivelate.
+            let newScores = prev.scores;
+            const newEntries = prev.entries.map(e => {
+                if (e.awarded) return e;
+                const edr = e.direction === 'across' ? 0 : 1;
+                const edc = e.direction === 'across' ? 1 : 0;
+                const nowSolved = e.answer.split('').every((_, i) =>
+                    newCells.some(c => c.row === e.row + edr * i && c.col === e.col + edc * i && c.revealed)
+                );
+                if (nowSolved && currentTeamId !== null) {
+                    newScores = { ...newScores, [currentTeamId]: (newScores[currentTeamId] ?? 0) + CROSSWORD_WORD_POINTS };
+                    return { ...e, awarded: true };
+                }
+                return e;
+            });
+
+            if (cost > 0 && currentTeamId !== null) {
+                newScores = { ...newScores, [currentTeamId]: (newScores[currentTeamId] ?? 0) - cost };
+            }
+
+            const movesPlayed = prev.movesPlayed + 1;
+            if (newCells.every(c => c.revealed)) {
+                return {
+                    ...prev,
+                    cells: newCells,
+                    entries: newEntries,
+                    scores: newScores,
+                    movesPlayed,
+                    status: 'won' as const,
+                    lastMessage: 'Schema completato!',
+                };
+            }
+
+            return {
+                ...prev,
+                cells: newCells,
+                entries: newEntries,
+                scores: newScores,
+                movesPlayed,
+                currentTeamId: nextTeamIdFrom(teams, currentTeamId),
+                lastMessage: `Lettera "${ch}" rivelata in tutto lo schema${cost > 0 ? ` (-${cost} punti)` : ' (gratis)'}.`,
+            };
+        });
+    };
+
+    const passCrosswordTurn = () => {
+        setCruciverbaSettings(prev => {
+            if (prev.status !== 'playing') return prev;
+            const teams = quizSettings.teams;
+            return {
+                ...prev,
+                movesPlayed: prev.movesPlayed + 1,
+                currentTeamId: nextTeamIdFrom(teams, prev.currentTeamId ?? teams[0]?.id ?? null),
+                lastMessage: 'Turno passato alla prossima squadra.',
+            };
         });
     };
     
@@ -2048,10 +2694,26 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
     setSequenceGameSettings,
     startSequenceGame,
     handleSequencePadClick,
-    phraseGuesserSettings,
-    setPhraseGuesserSettings,
-    startNewPhraseGuesserGame,
-    handlePhraseGuess,
+    impiccatoSettings,
+    setImpiccatoSettings,
+    startNewImpiccatoGame,
+    handleImpiccatoGuess,
+    mastermindSettings,
+    setMastermindSettings,
+    startMastermindGame,
+    handleMastermindGuess,
+    charadesSettings,
+    setCharadesSettings,
+    setCharadesItems,
+    addCharadesItem,
+    drawCharadesItem,
+    resolveCharades,
+    cruciverbaSettings,
+    setCruciverbaSettings,
+    startCrosswordGame,
+    guessCrosswordWord,
+    revealCrosswordLetter,
+    passCrosswordTurn,
     scoreboardSettings,
     setScoreboardSettings,
     addScoreboardTeam,

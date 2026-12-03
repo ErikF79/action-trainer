@@ -11,13 +11,14 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../ui/accordion';
 import { Input } from '../ui/input';
 import { Separator } from '../ui/separator';
+import { TurnModeSelector } from './turn-mode-selector';
 
 export function MemoryControls() {
   const { 
     memorySettings, setMemorySettings, startNewMemoryGame, 
     quizSettings
   } = useSettings();
-  const { gridSize, isGameOver, currentPlayerId } = memorySettings;
+  const { gridSize, isGameOver, currentPlayerId, turnMode } = memorySettings;
   const { teams, addTeam, removeTeam, updateTeamName } = quizSettings;
 
   const currentPlayer = teams.find(t => t.id === currentPlayerId);
@@ -63,7 +64,12 @@ export function MemoryControls() {
         </Accordion>
         
         <Separator/>
-        
+
+        <TurnModeSelector
+          value={turnMode}
+          onChange={(m) => setMemorySettings(prev => ({ ...prev, turnMode: m }))}
+        />
+
         <div className="space-y-2">
             <Label>Dimensione Griglia</Label>
             <Select 

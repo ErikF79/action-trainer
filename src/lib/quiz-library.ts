@@ -1,6 +1,6 @@
 import type { QuizQuestionData } from '@/contexts/settings-context';
 
-export type LibraryEntryType = 'quiz' | 'riddle';
+export type LibraryEntryType = 'quiz' | 'riddle' | 'mimando';
 
 export interface LibraryEntry {
   id: string;
@@ -12,6 +12,11 @@ export interface LibraryEntry {
 export interface RiddleStageData {
   riddle: string;
   keyword: string;
+}
+
+/** Voce per Indovina mimando: titolo di film, canzone o frase da mimare. */
+export interface MimandoItem {
+  text: string;
 }
 
 export async function fetchLibrary(): Promise<LibraryEntry[]> {
@@ -71,6 +76,28 @@ export function parseRiddleStages(data: unknown): RiddleStageData[] | null {
     if (typeof riddle !== 'string' || !riddle.trim()) return null;
     if (typeof keyword !== 'string' || !keyword.trim()) return null;
     out.push({ riddle: riddle.trim(), keyword: keyword.trim() });
+  }
+  return out.length > 0 ? out : null;
+}
+
+/**
+ * Formato libreria mimando: array di stringhe oppure array di { text }.
+ * Restituisce null se il dato non ha questo formato.
+ */
+export function parseMimandoItems(data: unknown): MimandoItem[] | null {
+  if (!Array.isArray(data) || data.length === 0) return null;
+
+  const out: MimandoItem[] = [];
+  for (const item of data) {
+    if (typeof item === 'string') {
+      if (item.trim()) out.push({ text: item.trim() });
+      continue;
+    }
+    if (!item || typeof item !== 'object') return null;
+    const { text, phrase, title } = item as Record<string, unknown>;
+    const value = typeof text === 'string' ? text : typeof phrase === 'string' ? phrase : typeof title === 'string' ? title : '';
+    if (!value.trim()) return null;
+    out.push({ text: value.trim() });
   }
   return out.length > 0 ? out : null;
 }

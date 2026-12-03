@@ -12,7 +12,10 @@ import { SpeederControls } from "./speeder-controls";
 import { MemoryControls } from "./memory-controls";
 import { TournamentControls } from "./tournament-controls";
 import { SequenceControls } from "./sequence-controls";
-import { PhraseGuesserControls } from "./phrase-guesser-controls";
+import { ImpiccatoControls } from "./impiccato-controls";
+import { MastermindControls } from "./mastermind-controls";
+import { CharadesControls } from "./charades-controls";
+import { CruciverbaControls } from "./cruciverba-controls";
 import { ScoreboardControls } from "./scoreboard-controls";
 import { RiddleHuntControls } from "./riddle-hunt-controls";
 import { MediaPanel, ConfigPanel } from "./global-controls";
@@ -35,7 +38,10 @@ const controlComponents: { [key: string]: React.ComponentType } = {
   speeder: SpeederControls,
   memory: MemoryControls,
   sequence: SequenceControls,
-  'phrase-guesser': PhraseGuesserControls,
+  impiccato: ImpiccatoControls,
+  mastermind: MastermindControls,
+  charades: CharadesControls,
+  cruciverba: CruciverbaControls,
   'riddle-hunt': RiddleHuntControls,
   scoreboard: ScoreboardControls,
   tournament: TournamentControls,

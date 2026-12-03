@@ -15,6 +15,7 @@ import { Separator } from '../ui/separator';
 import { ScrollArea } from '../ui/scroll-area';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogClose } from '../ui/dialog';
 import { ContentLibrary } from './content-library';
+import { TurnModeSelector } from './turn-mode-selector';
 
 const QuestionEditor = ({ question, onUpdate, onDelete }: { question: QuizQuestion, onUpdate: (q: QuizQuestion) => void, onDelete: () => void }) => {
 
@@ -87,7 +88,7 @@ const QuestionEditor = ({ question, onUpdate, onDelete }: { question: QuizQuesti
 
 export function QuizControls() {
   const { quizSettings, setQuizSettings, goToQuestion, resetQuiz, setQuizQuestions } = useSettings();
-  const { questions, currentQuestionIndex, teams, selectedTeamId, addTeam, removeTeam, updateTeamName } = quizSettings;
+  const { questions, currentQuestionIndex, teams, selectedTeamId, turnMode, addTeam, removeTeam, updateTeamName } = quizSettings;
   const { toast } = useToast();
 
   const [localQuestions, setLocalQuestions] = useState<QuizQuestion[]>(questions);
@@ -315,6 +316,11 @@ export function QuizControls() {
             ))}
           </RadioGroup>
         </div>
+
+        <TurnModeSelector
+          value={turnMode}
+          onChange={(m) => setQuizSettings(prev => ({ ...prev, turnMode: m }))}
+        />
 
         <div className="space-y-3">
             <Label>Navigazione Domande</Label>

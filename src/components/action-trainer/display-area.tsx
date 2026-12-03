@@ -11,12 +11,15 @@ import { SpeederDisplay } from "./speeder-display";
 import { MemoryDisplay } from "./memory-display";
 import { TournamentDisplay } from "./tournament-display";
 import { SequenceDisplay } from "./sequence-display";
-import { PhraseGuesserDisplay } from "./phrase-guesser-display";
+import { ImpiccatoDisplay } from "./impiccato-display";
+import { MastermindDisplay } from "./mastermind-display";
+import { CharadesDisplay } from "./charades-display";
+import { CruciverbaDisplay } from "./cruciverba-display";
 import { RiddleHuntDisplay } from "./riddle-hunt-display";
 import { ScoreboardDisplay } from "./scoreboard-display";
 import { ModeSelector } from "./mode-selector";
 import { CoachToolbar } from "./coach-toolbar";
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { PanelLeft } from "lucide-react";
 import { ControlsSidebar } from "./controls-sidebar";
@@ -33,7 +36,10 @@ const displayComponents: { [key: string]: React.ComponentType } = {
   speeder: SpeederDisplay,
   memory: MemoryDisplay,
   sequence: SequenceDisplay,
-  'phrase-guesser': PhraseGuesserDisplay,
+  impiccato: ImpiccatoDisplay,
+  mastermind: MastermindDisplay,
+  charades: CharadesDisplay,
+  cruciverba: CruciverbaDisplay,
   'riddle-hunt': RiddleHuntDisplay,
   scoreboard: ScoreboardDisplay,
   tournament: TournamentDisplay,
@@ -55,6 +61,7 @@ export function DisplayArea() {
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="w-full max-w-xs p-0 flex flex-col">
+                 <SheetTitle className="sr-only">Controlli del gioco</SheetTitle>
                  <ControlsSidebar />
               </SheetContent>
             </Sheet>
